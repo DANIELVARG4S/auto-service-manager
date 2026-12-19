@@ -1,4 +1,6 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { User } from "src/users/entities/user.entity";
+import { Vehicles } from "src/vehicles/entities/vehicles.entity";
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity('mantenimientos')
 export class Mantenimiento {
@@ -31,6 +33,12 @@ export class Mantenimiento {
 
   @Column()
   proximo_servicio_fecha!: Date;
-}
 
-// select id,vehiculo_id,tipo_mantenimiento_id,fecha,kilometraje,descripcion,costo,proximo_servicio_km,proximo_servicio_fecha from mantenimientos
+  @ManyToOne(() => User)
+  @JoinColumn({ name: 'usuario_id' })
+  usuario!: User;
+
+  @ManyToOne(() => Vehicles)
+  @JoinColumn({ name: 'vehiculo_id' })
+  vehiculo!: Vehicles;
+}
