@@ -42,6 +42,7 @@ export class AuthService {
     const payload = {
       sub: user.id,
       email: user.email,
+      rol_id: user.rol_id,
     };
 
     const token = this.jwtService.sign(payload);

@@ -13,7 +13,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: { sub: number; email: string }): Promise<User> {
+  async validate(payload: { sub: number; email: string; rol_id?: number }): Promise<User> {
     const user = await this.authService.validateUser(payload);
     if (!user) {
       throw new UnauthorizedException('Token inválido');
