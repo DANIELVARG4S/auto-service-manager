@@ -10,4 +10,7 @@ export class TipoMantenimiento {
 
   @Column()
   descripcion!: string;
+
+  @Column({ type: 'integer', default: 1 })
+  estatus!: number;
 }
