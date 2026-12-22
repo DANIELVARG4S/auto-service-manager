@@ -95,11 +95,23 @@ Todas las rutas usan el prefijo `/api`.
 
 ### Maintenance y Expenses
 
-Estos modulos tienen una estructura inicial. `Maintenance` cuenta con el
-endpoint `GET /api/maintenance` en su controlador, mientras que `Expenses`
-aun no tiene endpoints implementados. Actualmente ambos modulos no estan
-importados en `AppModule`, por lo que deben registrarse alli antes de usarse
-desde la aplicacion.
+`Maintenance` cuenta con endpoints para mantenimientos y tipos de
+mantenimiento, y esta registrado en `AppModule`. `Expenses` aun no tiene
+endpoints implementados ni esta registrado en `AppModule`.
+
+### Tipos de mantenimiento
+
+Las rutas de tipos de mantenimiento requieren autenticacion JWT. El listado y
+la consulta individual estan disponibles para usuarios autenticados; crear,
+actualizar y desactivar requieren rol de administrador. `estatus` es `1` para
+activo y `0` para inactivo. La eliminacion es logica para conservar el
+historial de mantenimientos.
+
+- `GET /api/maintenance-types` - Listar tipos.
+- `GET /api/maintenance-types/:id` - Consultar un tipo.
+- `POST /api/maintenance-types` - Crear un tipo.
+- `PATCH /api/maintenance-types/:id` - Actualizar parcialmente un tipo.
+- `DELETE /api/maintenance-types/:id` - Desactivar un tipo.
 
 ## Configuracion
 
